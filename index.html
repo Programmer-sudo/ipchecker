@@ -41,15 +41,17 @@
 </div>
 
 <script>
-fetch("https://ipinfo.io/json")
-.then(res => res.json())
+fetch("https://ipapi.co/json/")
+.then(response => response.json())
 .then(data => {
 
     document.getElementById("result").innerHTML = `
         <p><b>IP:</b> ${data.ip}</p>
         <p><b>City:</b> ${data.city}</p>
-        <p><b>Country:</b> ${data.country}</p>
+        <p><b>Region:</b> ${data.region}</p>
+        <p><b>Country:</b> ${data.country_name}</p>
         <p><b>ISP:</b> ${data.org}</p>
+        <p><b>Timezone:</b> ${data.timezone}</p>
     `;
 
 })
